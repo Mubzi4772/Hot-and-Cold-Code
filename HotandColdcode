@@ -1,0 +1,51 @@
+#include <Adafruit_CircuitPlayground.h>
+
+// Pins for FSR sensors
+#define leftFSR A1
+#define rightFSR A2
+
+// Pins for external LEDs
+#define blueLED 5   // cold
+#define redLED 6    // hot
+
+// Threshold for sensor press
+const int threshold = 200;
+
+int leftValue;
+int rightValue;
+
+void setup() {
+  Serial.begin(9600);
+  CircuitPlayground.begin();
+
+  pinMode(leftFSR, INPUT);
+  pinMode(rightFSR, INPUT);
+
+  pinMode(blueLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+}
+
+void loop() {
+  leftValue = analogRead(leftFSR);
+  rightValue = analogRead(rightFSR);
+
+  Serial.print("Left FSR: ");
+  Serial.print(leftValue);
+  Serial.print("\tRight FSR: ");
+  Serial.println(rightValue);
+
+  digitalWrite(blueLED, LOW);
+  digitalWrite(redLED, LOW);
+
+  if (leftValue > threshold && rightValue <= threshold) {
+
+    digitalWrite(blueLED, HIGH);
+
+  }
+
+  else if (rightValue > threshold && leftValue <= threshold) {
+
+    digitalWrite(redLED, HIGH);
+
+  }
+}
